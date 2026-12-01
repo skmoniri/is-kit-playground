@@ -4,7 +4,7 @@
 
 Build guards, experiment with object schemas, explore collections and unions, understand type narrowing, and generate TypeScript you can use in your projects.
 
-> **Alpha:** This is an independent community project, not an official is-kit product. The interface and supported examples are still evolving. Browser code execution is available for experimentation and has passed targeted security tests, but it has **not** undergone a comprehensive security audit. Do not execute untrusted or sensitive code.
+> **Public alpha (v0.1.0):** This is an independent community project, not an official is-kit product. The interface and supported examples are still evolving. Browser code execution is available for experimentation and has passed targeted security tests, but it has **not** undergone a comprehensive security audit. Do not execute untrusted or sensitive code.
 
 **[Try the live playground](https://skmoniri.github.io/is-kit-playground/)** · **[is-kit documentation](https://is-kit.dev/en)** · **[is-kit repository](https://github.com/necoz-oss/is-kit)**
 
@@ -45,7 +45,7 @@ The playground uses a hidden iframe and `MessageChannel` to communicate with the
 
 A separate **origin** matters; placing both apps at different paths on the *same* GitHub Pages domain would not provide the same origin separation.
 
-**Security status (November 2026):** The sandbox evaluates compiled JavaScript using a dynamically constructed async function inside a dedicated worker. It relies on separate-origin isolation, the sandbox document's CSP, browser worker restrictions, message-origin validation, request-size limits, and execution timeouts. The worker alone is **not** a security boundary.
+**Security status (December 2026):** The sandbox evaluates compiled JavaScript using a dynamically constructed async function inside a dedicated worker. It relies on separate-origin isolation, the sandbox document's CSP, browser worker restrictions, message-origin validation, request-size limits, and execution timeouts. The worker alone is **not** a security boundary.
 
 The deployed GitHub Pages sandbox has passed targeted browser tests for origin validation, network request blocking, worker CSP enforcement, execution cancellation, timeout recovery, malformed messages, and output limits. In particular, a production browser test observed a `connect-src` CSP violation **inside the execution worker**, supporting that the worker's network restriction is enforced in the tested browser environment.
 
@@ -164,16 +164,30 @@ See the [official is-kit documentation](https://is-kit.dev/en) for its public AP
 
 ## Project status
 
-This project is in **alpha**. The visual exploration workflows and browser code execution are available. The automated suite currently includes 44 passing Playwright tests, of which 21 target sandbox security or lifecycle behavior. Lint, the UI build, the sandbox build, and the production dependency audit also passed in the November 2026 review. Browser compatibility, accessibility, error handling, resource-exhaustion hardening, and broader security assurance still need further work before a stable release.
+**Version 0.1.0 — Public alpha (December 2026).**
 
-Contributions, reproducible bug reports, and suggestions for clearer guard-building workflows are welcome via [GitHub Issues](https://github.com/skmoniri/is-kit-playground/issues).
+The playground includes five visual workspaces, editable TypeScript, guided examples, generated code, undo/redo, and shareable URLs.
+
+Release verification completed:
+
+- 51/51 automated Playwright tests passed, including 7 accessibility tests.
+- 21 sandbox security and lifecycle tests passed.
+- ESLint and the production build passed.
+- Manual keyboard navigation and mobile responsiveness checks passed.
+- Invalid JSON, runtime errors, execution timeouts, and recovery have been tested.
+
+These results demonstrate tested functionality, not comprehensive browser compatibility, accessibility certification, or a security audit. Browser code execution remains experimental. Do not execute untrusted or sensitive code.
+
+Contributions, reproducible bug reports, and suggestions are welcome via [GitHub Issues](https://github.com/skmoniri/is-kit-playground/issues).
+
+**License:** [MIT](LICENSE).
 
 ## Acknowledgments
 
 Built as an independent companion to [is-kit](https://github.com/necoz-oss/is-kit), maintained by the [Necoz](https://github.com/necoz-oss) open-source community. Thanks to the maintainers for making the library available and encouraging experimentation.
 
 ---
-**Independent alpha project. Not an official is-kit or Necoz release.**
+**Independent community project. Not an official is-kit or Necoz release.**
 
 ## Testing
 
@@ -200,4 +214,4 @@ The automated tests cover:
 - Shareable URL restoration
 - Basic mobile and tablet responsiveness
 
-**Latest local verification (November 27, 2026):** 44/44 Playwright tests passed, including 21 security-focused tests; lint and both production builds passed; `npm audit --omit=dev` reported zero vulnerabilities at the time of testing. These results are environment- and time-specific and do not constitute a comprehensive security or accessibility audit.
+**Latest verification (December 1, 2026):** 51/51 Playwright tests passed, including 7 accessibility tests and 21 sandbox security/lifecycle tests. ESLint and the production UI build passed. The deployed accessibility tests also passed. These results are environment- and time-specific and do not constitute a comprehensive security or accessibility audit.
